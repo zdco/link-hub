@@ -1,9 +1,10 @@
+import { siteConfig } from "@/lib/config";
 import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Link Hub - 内部导航",
-  description: "公司内部网址导航站",
+  title: siteConfig.title + " - " + siteConfig.subtitle,
+  description: siteConfig.subtitle,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

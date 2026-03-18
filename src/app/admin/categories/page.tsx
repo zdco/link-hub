@@ -9,7 +9,6 @@ interface Category {
   name: string;
   icon: string;
   sortOrder: number;
-  _count?: { links: number };
 }
 
 export default function CategoriesPage() {
@@ -65,24 +64,27 @@ export default function CategoriesPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-xl font-bold text-gray-800">分类管理</h1>
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-xl font-bold text-slate-800">分类管理</h1>
+          <p className="text-sm text-slate-400 mt-1">管理导航分类，拖拽调整排序</p>
+        </div>
         <button
           onClick={() => { setShowForm(true); setEditing(null); }}
-          className="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors"
+          className="px-5 py-2.5 bg-indigo-600 text-white text-sm rounded-xl hover:bg-indigo-700 transition-all shadow-sm shadow-indigo-200/50 font-medium"
         >
-          新建分类
+          + 新建分类
         </button>
       </div>
 
       {showForm && (
-        <div className="mb-4">
+        <div className="mb-5">
           <CategoryForm onSave={handleCreate} onCancel={() => setShowForm(false)} />
         </div>
       )}
 
       {editing && (
-        <div className="mb-4">
+        <div className="mb-5">
           <CategoryForm initial={editing} onSave={handleUpdate} onCancel={() => setEditing(null)} />
         </div>
       )}
@@ -91,21 +93,21 @@ export default function CategoriesPage() {
         items={categories}
         onReorder={handleReorder}
         renderItem={(cat) => (
-          <div className="flex items-center justify-between bg-white rounded-lg border border-gray-200 px-4 py-3">
-            <div className="flex items-center gap-3">
-              <span className="text-xl">{cat.icon}</span>
-              <span className="font-medium text-gray-800">{cat.name}</span>
+          <div className="flex items-center justify-between bg-white rounded-2xl border border-slate-200/60 px-5 py-4 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex items-center gap-4">
+              <span className="text-2xl w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center">{cat.icon}</span>
+              <span className="font-medium text-slate-800">{cat.name}</span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               <button
                 onClick={() => { setEditing(cat); setShowForm(false); }}
-                className="text-sm text-blue-600 hover:text-blue-800"
+                className="text-sm text-indigo-600 hover:text-indigo-800 font-medium px-3 py-1.5 rounded-lg hover:bg-indigo-50 transition-colors"
               >
                 编辑
               </button>
               <button
                 onClick={() => handleDelete(cat.id)}
-                className="text-sm text-red-500 hover:text-red-700"
+                className="text-sm text-slate-400 hover:text-red-600 font-medium px-3 py-1.5 rounded-lg hover:bg-red-50 transition-colors"
               >
                 删除
               </button>
@@ -115,7 +117,10 @@ export default function CategoriesPage() {
       />
 
       {categories.length === 0 && !showForm && (
-        <p className="text-center text-gray-400 py-12">暂无分类，点击上方按钮创建</p>
+        <div className="text-center py-20">
+          <div className="text-4xl mb-3">📂</div>
+          <p className="text-slate-400">暂无分类，点击上方按钮创建</p>
+        </div>
       )}
     </div>
   );

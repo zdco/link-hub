@@ -13,3 +13,13 @@
 - 链接管理：CRUD 操作 + 拖拽排序 + 截图上传
 - 公开首页：分类浏览 + 客户端搜索 + 响应式布局
 - 种子数据：3 个示例分类 + 7 个示例链接
+- 站点配置文件 `src/lib/config.ts`，支持自定义标题、副标题、页脚
+
+### Changed
+
+- 全站样式重构：现代化 UI 设计，indigo 主色调，圆角卡片，渐变 Hero 区域
+- 登出功能：新增 DELETE /api/auth/login 端点，正确清除 cookie
+- 登录页独立布局，不再显示管理导航栏
+- LinkCard 使用原生 img 标签替代 next/image，简化配置
+- 密码比对改用 timing-safe 方式，防止时序攻击
+- README 和文档全部改为中文

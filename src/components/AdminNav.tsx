@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { siteConfig } from "@/lib/config";
 
 export default function AdminNav() {
   const pathname = usePathname();
@@ -14,24 +15,25 @@ export default function AdminNav() {
 
   const handleLogout = async () => {
     await fetch("/api/auth/login", { method: "DELETE" });
-    document.cookie = "token=; path=/; max-age=0";
     router.push("/admin/login");
   };
 
   return (
-    <nav className="bg-white border-b border-gray-200 shadow-sm">
-      <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-14">
-        <div className="flex items-center gap-6">
-          <Link href="/" className="font-bold text-lg text-blue-600">Link Hub</Link>
+    <nav className="bg-white/80 backdrop-blur-md border-b border-slate-200/60 sticky top-0 z-50">
+      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+        <div className="flex items-center gap-8">
+          <Link href="/" className="font-bold text-lg text-indigo-600 tracking-tight">
+            {siteConfig.title}
+          </Link>
           <div className="flex gap-1">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
                   pathname === link.href
-                    ? "bg-blue-50 text-blue-700"
-                    : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                    ? "bg-indigo-50 text-indigo-700 shadow-sm shadow-indigo-100"
+                    : "text-slate-500 hover:bg-slate-50 hover:text-slate-800"
                 }`}
               >
                 {link.label}
@@ -41,7 +43,7 @@ export default function AdminNav() {
         </div>
         <button
           onClick={handleLogout}
-          className="text-sm text-gray-500 hover:text-red-600 transition-colors"
+          className="text-sm text-slate-400 hover:text-red-500 transition-colors duration-200"
         >
           退出登录
         </button>
