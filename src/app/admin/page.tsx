@@ -101,62 +101,57 @@ export default function AdminLinksPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-lg font-semibold text-gray-900">链接管理</h1>
-          <p className="text-sm text-gray-400 mt-0.5">管理所有导航链接，拖拽调整排序</p>
-        </div>
+      <div className="flex items-center justify-between mb-5">
+        <h1 className="text-lg font-semibold text-gray-900">链接管理</h1>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowAIImport(true)}
-            className="px-4 py-2 bg-emerald-600 text-white text-sm rounded-md hover:bg-emerald-700 transition-colors font-medium"
+            className="px-3 py-1.5 text-sm text-emerald-600 border border-emerald-200 rounded-md hover:bg-emerald-50 transition-colors font-medium"
           >
             AI 导入
           </button>
           <button
             onClick={() => { setShowForm(true); setEditing(null); }}
-            className="px-4 py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition-colors font-medium"
+            className="px-3 py-1.5 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition-colors font-medium"
           >
-            + 新建链接
+            + 新建
           </button>
         </div>
       </div>
 
-      <div className="mb-4">
+      <div className="flex items-center gap-3 mb-4">
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="搜索链接名称、URL 或描述..."
-          className="w-full px-3 py-2 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-400 focus:border-blue-400 transition-all text-sm"
+          placeholder="搜索链接..."
+          className="flex-1 px-3 py-1.5 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-400 focus:border-blue-400 text-sm"
         />
-      </div>
-
-      {/* 分类筛选 */}
-      <div className="flex gap-1.5 mb-5 flex-wrap">
-        <button
-          onClick={() => setActiveCategory(null)}
-          className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
-            !activeCategory
-              ? "bg-blue-600 text-white"
-              : "bg-white text-gray-500 hover:bg-gray-50 border border-gray-200"
-          }`}
-        >
-          全部 ({allLinks.length})
-        </button>
-        {categories.map((cat) => (
+        <div className="flex gap-1 flex-wrap">
           <button
-            key={cat.id}
-            onClick={() => setActiveCategory(cat.id)}
-            className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
-              activeCategory === cat.id
+            onClick={() => setActiveCategory(null)}
+            className={`px-2.5 py-1 text-xs rounded-md transition-colors ${
+              !activeCategory
                 ? "bg-blue-600 text-white"
-                : "bg-white text-gray-500 hover:bg-gray-50 border border-gray-200"
+                : "text-gray-500 hover:bg-gray-100"
             }`}
           >
-            {cat.icon} {cat.name} ({cat.links.length})
+            全部
           </button>
-        ))}
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => setActiveCategory(cat.id)}
+              className={`px-2.5 py-1 text-xs rounded-md transition-colors ${
+                activeCategory === cat.id
+                  ? "bg-blue-600 text-white"
+                  : "text-gray-500 hover:bg-gray-100"
+              }`}
+            >
+              {cat.name}
+            </button>
+          ))}
+        </div>
       </div>
 
       {showForm && (
@@ -175,26 +170,26 @@ export default function AdminLinksPage() {
         items={filteredLinks}
         onReorder={handleReorder}
         renderItem={(link) => (
-          <div className="flex items-center justify-between bg-white rounded-lg border border-gray-200 px-4 py-3 hover:border-gray-300 transition-colors">
+          <div className="flex items-center justify-between bg-white rounded-lg border border-gray-200 px-4 py-2.5 hover:border-blue-200 transition-colors">
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-medium text-gray-900 truncate">{link.name}</span>
-                <span className="text-xs text-blue-600 bg-blue-50 px-2 py-0.5 rounded font-medium shrink-0">
-                  {categories.find((c) => c.id === link.categoryId)?.name}
-                </span>
+                <span className="text-sm font-medium text-gray-800 truncate">{link.name}</span>
+                <span className="text-[11px] text-gray-400 truncate hidden sm:inline">{link.url}</span>
               </div>
-              <p className="text-xs text-gray-400 truncate mt-0.5">{link.url}</p>
             </div>
-            <div className="flex items-center gap-1 ml-4 shrink-0">
+            <div className="flex items-center gap-2 ml-4 shrink-0">
+              <span className="text-[11px] text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">
+                {categories.find((c) => c.id === link.categoryId)?.name}
+              </span>
               <button
                 onClick={() => { setEditing(link); setShowForm(false); }}
-                className="text-sm text-gray-500 hover:text-blue-600 px-2 py-1 rounded hover:bg-blue-50 transition-colors"
+                className="text-xs text-gray-400 hover:text-blue-600 px-1.5 py-1 rounded hover:bg-blue-50 transition-colors"
               >
                 编辑
               </button>
               <button
                 onClick={() => handleDelete(link.id)}
-                className="text-sm text-gray-400 hover:text-red-600 px-2 py-1 rounded hover:bg-red-50 transition-colors"
+                className="text-xs text-gray-300 hover:text-red-600 px-1.5 py-1 rounded hover:bg-red-50 transition-colors"
               >
                 删除
               </button>
