@@ -28,6 +28,7 @@ export default function AdminLinksPage() {
   const [editing, setEditing] = useState<LinkItem | null>(null);
   const [activeCategory, setActiveCategory] = useState<number | null>(null);
   const [showAIImport, setShowAIImport] = useState(false);
+  const [search, setSearch] = useState("");
 
   const fetchData = useCallback(async () => {
     const res = await fetch("/api/categories");
@@ -38,9 +39,15 @@ export default function AdminLinksPage() {
   useEffect(() => { fetchData(); }, [fetchData]);
 
   const allLinks = categories.flatMap((c) => c.links);
-  const filteredLinks = activeCategory
+  const filteredByCategory = activeCategory
     ? categories.find((c) => c.id === activeCategory)?.links || []
     : allLinks;
+  const filteredLinks = search.trim()
+    ? filteredByCategory.filter((l) => {
+        const q = search.toLowerCase();
+        return l.name.toLowerCase().includes(q) || l.url.toLowerCase().includes(q) || l.description.toLowerCase().includes(q);
+      })
+    : filteredByCategory;
 
   const handleCreate = async (data: { name: string; url: string; description: string; screenshotPath: string | null; categoryId: number }) => {
     await fetch("/api/links", {
@@ -113,6 +120,16 @@ export default function AdminLinksPage() {
             + 新建链接
           </button>
         </div>
+      </div>
+
+      <div className="mb-4">
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="搜索链接名称、URL 或描述..."
+          className="w-full px-3 py-2 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-400 focus:border-blue-400 transition-all text-sm"
+        />
       </div>
 
       {/* 分类筛选 */}
