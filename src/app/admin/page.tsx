@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import LinkForm from "@/components/LinkForm";
 import SortableList from "@/components/SortableList";
+import AIImportDialog from "@/components/AIImportDialog";
 
 interface Category {
   id: number;
@@ -26,6 +27,7 @@ export default function AdminLinksPage() {
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<LinkItem | null>(null);
   const [activeCategory, setActiveCategory] = useState<number | null>(null);
+  const [showAIImport, setShowAIImport] = useState(false);
 
   const fetchData = useCallback(async () => {
     const res = await fetch("/api/categories");
@@ -97,12 +99,20 @@ export default function AdminLinksPage() {
           <h1 className="text-lg font-semibold text-gray-900">链接管理</h1>
           <p className="text-sm text-gray-400 mt-0.5">管理所有导航链接，拖拽调整排序</p>
         </div>
-        <button
-          onClick={() => { setShowForm(true); setEditing(null); }}
-          className="px-4 py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition-colors font-medium"
-        >
-          + 新建链接
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setShowAIImport(true)}
+            className="px-4 py-2 bg-emerald-600 text-white text-sm rounded-md hover:bg-emerald-700 transition-colors font-medium"
+          >
+            AI 导入
+          </button>
+          <button
+            onClick={() => { setShowForm(true); setEditing(null); }}
+            className="px-4 py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition-colors font-medium"
+          >
+            + 新建链接
+          </button>
+        </div>
       </div>
 
       {/* 分类筛选 */}
@@ -175,6 +185,15 @@ export default function AdminLinksPage() {
           </div>
         )}
       />
+
+      {showAIImport && (
+        <AIImportDialog
+          categories={categoryList}
+          defaultCategoryId={activeCategory}
+          onDone={() => { setShowAIImport(false); fetchData(); }}
+          onClose={() => setShowAIImport(false)}
+        />
+      )}
 
       {filteredLinks.length === 0 && !showForm && (
         <div className="text-center py-16">

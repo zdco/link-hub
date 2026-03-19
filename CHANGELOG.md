@@ -6,6 +6,17 @@
 
 ### Added
 
+- AI 智能导入功能：粘贴任意格式文本（书签 HTML、Markdown、纯文本等），通过 AI 自动解析并批量导入链接
+- 新增 `/api/parse-links` 接口，调用兼容 OpenAI 格式的 AI API 提取链接信息
+- 新增 `AIImportDialog` 组件，支持文本输入、分类选择、解析预览、勾选导入
+- `.env` 新增 `AI_API_URL`、`AI_API_KEY`、`AI_MODEL` 环境变量配置
+
+### Changed
+
+- `/api/links` POST 接口移除 `requireAdmin` 鉴权，与已去掉登录的管理后台保持一致
+
+### Added
+
 - 项目初始化：Next.js 15 + TypeScript + Tailwind CSS + Prisma + SQLite
 - 数据模型：Category 和 Link，支持分类管理和链接管理
 - 管理员认证：JWT 登录、中间件路由保护、timing-safe 密码比对
