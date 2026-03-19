@@ -23,3 +23,4 @@
 - LinkCard 使用原生 img 标签替代 next/image，简化配置
 - 密码比对改用 timing-safe 方式，防止时序攻击
 - README 和文档全部改为中文
+- 首页 Header 改为紧凑顶栏，搜索框内嵌，内容区域全屏利用

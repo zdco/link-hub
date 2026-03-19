@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import CategorySection from "@/components/CategorySection";
-import SearchBar from "@/components/SearchBar";
 import Link from "next/link";
 
 interface LinkItem {
@@ -47,30 +46,66 @@ export default function HomeClient({ categories, title, subtitle, footer }: Home
   const totalLinks = categories.reduce((sum, cat) => sum + cat.links.length, 0);
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Hero 区域 */}
-      <header className="hero-gradient text-white">
-        <div className="max-w-6xl mx-auto px-6 pt-12 pb-14">
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
-              <p className="text-white/70 text-sm mt-2">
-                {subtitle} · {categories.length} 个分类 · {totalLinks} 个链接
+    <div className="min-h-screen flex flex-col bg-slate-50/50">
+      {/* 紧凑顶栏 */}
+      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/60">
+        <div className="max-w-7xl mx-auto px-6 h-14 flex items-center gap-6">
+          {/* 左侧标题 */}
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="w-8 h-8 rounded-lg hero-gradient flex items-center justify-center">
+              <span className="text-white text-sm font-bold">L</span>
+            </div>
+            <div className="hidden sm:block">
+              <h1 className="text-sm font-bold text-slate-800 leading-tight">{title}</h1>
+              <p className="text-[11px] text-slate-400 leading-tight">
+                {categories.length} 个分类 · {totalLinks} 个链接
               </p>
             </div>
-            <Link
-              href="/admin"
-              className="text-sm text-white/50 hover:text-white/80 transition-colors px-4 py-2 rounded-xl hover:bg-white/10"
-            >
-              管理后台
-            </Link>
           </div>
-          <SearchBar onSearch={setQuery} />
+
+          {/* 中间搜索框 */}
+          <div className="flex-1 max-w-xl">
+            <div className="relative">
+              <svg
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input
+                type="text"
+                placeholder="搜索链接..."
+                value={query}
+                onChange={(e) => { setQuery(e.target.value); }}
+                className="w-full h-9 pl-9 pr-8 rounded-xl border border-slate-200 bg-slate-50/80 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-500/10 transition-all"
+              />
+              {query && (
+                <button
+                  onClick={() => setQuery("")}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                >
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* 右侧管理入口 */}
+          <Link
+            href="/admin"
+            className="shrink-0 text-xs text-slate-400 hover:text-indigo-600 transition-colors px-3 py-1.5 rounded-lg hover:bg-indigo-50"
+          >
+            管理
+          </Link>
         </div>
       </header>
 
-      {/* 内容区域 */}
-      <main className="flex-1 max-w-6xl mx-auto w-full px-6 py-10">
+      {/* 内容区域 - 全屏利用 */}
+      <main className="flex-1 max-w-7xl mx-auto w-full px-6 py-8">
         {filtered.length > 0 ? (
           filtered.map((cat) => (
             <CategorySection
@@ -91,8 +126,8 @@ export default function HomeClient({ categories, title, subtitle, footer }: Home
       </main>
 
       {/* 页脚 */}
-      <footer className="border-t border-slate-200/60 py-6">
-        <p className="text-center text-sm text-slate-400">{footer}</p>
+      <footer className="border-t border-slate-200/60 py-5">
+        <p className="text-center text-xs text-slate-400">{footer}</p>
       </footer>
     </div>
   );
