@@ -31,15 +31,21 @@ export default function HomeClient({ categories, title, subtitle, footer }: Home
 
   const filtered = query.trim()
     ? categories
-        .map((cat) => ({
-          ...cat,
-          links: cat.links.filter(
-            (link) =>
-              link.name.toLowerCase().includes(query.toLowerCase()) ||
-              link.description.toLowerCase().includes(query.toLowerCase()) ||
-              link.url.toLowerCase().includes(query.toLowerCase())
-          ),
-        }))
+        .map((cat) => {
+          const q = query.toLowerCase();
+          const categoryMatch = cat.name.toLowerCase().includes(q);
+          return {
+            ...cat,
+            links: categoryMatch
+              ? cat.links
+              : cat.links.filter(
+                  (link) =>
+                    link.name.toLowerCase().includes(q) ||
+                    link.description.toLowerCase().includes(q) ||
+                    link.url.toLowerCase().includes(q)
+                ),
+          };
+        })
         .filter((cat) => cat.links.length > 0)
     : categories;
 
