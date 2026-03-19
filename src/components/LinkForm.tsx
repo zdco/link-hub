@@ -77,47 +77,47 @@ export default function LinkForm({ categories, initial, onSave, onCancel }: Link
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200/60 p-5 shadow-sm">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <form onSubmit={handleSubmit} className="bg-white rounded-lg border border-gray-200 p-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div>
-          <label className="block text-xs font-medium text-slate-500 mb-1.5">链接名称</label>
+          <label className="block text-xs text-gray-500 mb-1">链接名称</label>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="例如：GitLab"
-            className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all"
+            className="w-full px-3 py-2 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-400 focus:border-blue-400 transition-all text-sm"
             autoFocus
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500 mb-1.5">URL</label>
+          <label className="block text-xs text-gray-500 mb-1">URL</label>
           <input
             type="url"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="https://..."
-            className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all"
+            className="w-full px-3 py-2 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-400 focus:border-blue-400 transition-all text-sm"
           />
         </div>
       </div>
-      <div className="mt-4">
-        <label className="block text-xs font-medium text-slate-500 mb-1.5">描述</label>
+      <div className="mt-3">
+        <label className="block text-xs text-gray-500 mb-1">描述</label>
         <input
           type="text"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="简短描述（可选）"
-          className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all"
+          className="w-full px-3 py-2 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-400 focus:border-blue-400 transition-all text-sm"
         />
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
         <div>
-          <label className="block text-xs font-medium text-slate-500 mb-1.5">所属分类</label>
+          <label className="block text-xs text-gray-500 mb-1">所属分类</label>
           <select
             value={categoryId}
             onChange={(e) => setCategoryId(parseInt(e.target.value))}
-            className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all bg-white"
+            className="w-full px-3 py-2 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-400 focus:border-blue-400 transition-all bg-white text-sm"
           >
             {categories.map((cat) => (
               <option key={cat.id} value={cat.id}>{cat.name}</option>
@@ -125,28 +125,23 @@ export default function LinkForm({ categories, initial, onSave, onCancel }: Link
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500 mb-1.5">截图</label>
-          <div className="flex items-center gap-3">
-            <label className="px-4 py-2.5 text-sm border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition-colors text-slate-600">
+          <label className="block text-xs text-gray-500 mb-1">截图</label>
+          <div className="flex items-center gap-2">
+            <label className="px-3 py-2 text-sm border border-gray-200 rounded-md cursor-pointer hover:bg-gray-50 transition-colors text-gray-600">
               {uploading ? "上传中..." : "选择图片"}
               <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleUpload} className="hidden" />
             </label>
             {screenshotPath && (
-              <div className="flex items-center gap-1.5 text-sm text-emerald-600">
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-                已上传
-              </div>
+              <span className="text-xs text-green-600">已上传</span>
             )}
           </div>
         </div>
       </div>
-      <div className="flex gap-2 justify-end mt-5">
-        <button type="button" onClick={onCancel} className="px-5 py-2.5 text-sm text-slate-500 hover:bg-slate-50 rounded-xl transition-colors">
+      <div className="flex gap-2 justify-end mt-4">
+        <button type="button" onClick={onCancel} className="px-4 py-2 text-sm text-gray-500 hover:bg-gray-50 rounded-md transition-colors">
           取消
         </button>
-        <button type="submit" disabled={saving || !name.trim() || !url.trim()} className="px-5 py-2.5 text-sm bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 disabled:opacity-40 transition-all shadow-sm">
+        <button type="submit" disabled={saving || !name.trim() || !url.trim()} className="px-4 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-40 transition-colors">
           {saving ? "保存中..." : "保存"}
         </button>
       </div>

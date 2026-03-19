@@ -92,27 +92,27 @@ export default function AdminLinksPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-xl font-bold text-slate-800">链接管理</h1>
-          <p className="text-sm text-slate-400 mt-1">管理所有导航链接，拖拽调整排序</p>
+          <h1 className="text-lg font-semibold text-gray-900">链接管理</h1>
+          <p className="text-sm text-gray-400 mt-0.5">管理所有导航链接，拖拽调整排序</p>
         </div>
         <button
           onClick={() => { setShowForm(true); setEditing(null); }}
-          className="px-5 py-2.5 bg-indigo-600 text-white text-sm rounded-xl hover:bg-indigo-700 transition-all shadow-sm shadow-indigo-200/50 font-medium"
+          className="px-4 py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition-colors font-medium"
         >
           + 新建链接
         </button>
       </div>
 
       {/* 分类筛选 */}
-      <div className="flex gap-2 mb-6 flex-wrap">
+      <div className="flex gap-1.5 mb-5 flex-wrap">
         <button
           onClick={() => setActiveCategory(null)}
-          className={`px-4 py-2 text-sm rounded-xl font-medium transition-all duration-200 ${
+          className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
             !activeCategory
-              ? "bg-indigo-600 text-white shadow-sm shadow-indigo-200/50"
-              : "bg-white text-slate-500 hover:bg-slate-50 border border-slate-200/60"
+              ? "bg-blue-600 text-white"
+              : "bg-white text-gray-500 hover:bg-gray-50 border border-gray-200"
           }`}
         >
           全部 ({allLinks.length})
@@ -121,10 +121,10 @@ export default function AdminLinksPage() {
           <button
             key={cat.id}
             onClick={() => setActiveCategory(cat.id)}
-            className={`px-4 py-2 text-sm rounded-xl font-medium transition-all duration-200 ${
+            className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
               activeCategory === cat.id
-                ? "bg-indigo-600 text-white shadow-sm shadow-indigo-200/50"
-                : "bg-white text-slate-500 hover:bg-slate-50 border border-slate-200/60"
+                ? "bg-blue-600 text-white"
+                : "bg-white text-gray-500 hover:bg-gray-50 border border-gray-200"
             }`}
           >
             {cat.icon} {cat.name} ({cat.links.length})
@@ -133,13 +133,13 @@ export default function AdminLinksPage() {
       </div>
 
       {showForm && (
-        <div className="mb-5">
+        <div className="mb-4">
           <LinkForm categories={categoryList} onSave={handleCreate} onCancel={() => setShowForm(false)} />
         </div>
       )}
 
       {editing && (
-        <div className="mb-5">
+        <div className="mb-4">
           <LinkForm categories={categoryList} initial={editing} onSave={handleUpdate} onCancel={() => setEditing(null)} />
         </div>
       )}
@@ -148,26 +148,26 @@ export default function AdminLinksPage() {
         items={filteredLinks}
         onReorder={handleReorder}
         renderItem={(link) => (
-          <div className="flex items-center justify-between bg-white rounded-2xl border border-slate-200/60 px-5 py-4 shadow-sm hover:shadow-md transition-shadow">
+          <div className="flex items-center justify-between bg-white rounded-lg border border-gray-200 px-4 py-3 hover:border-gray-300 transition-colors">
             <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-3">
-                <span className="font-medium text-slate-800 truncate">{link.name}</span>
-                <span className="text-xs text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full font-medium shrink-0">
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-medium text-gray-900 truncate">{link.name}</span>
+                <span className="text-xs text-blue-600 bg-blue-50 px-2 py-0.5 rounded font-medium shrink-0">
                   {categories.find((c) => c.id === link.categoryId)?.name}
                 </span>
               </div>
-              <p className="text-sm text-slate-400 truncate mt-1">{link.url}</p>
+              <p className="text-xs text-gray-400 truncate mt-0.5">{link.url}</p>
             </div>
-            <div className="flex items-center gap-3 ml-4 shrink-0">
+            <div className="flex items-center gap-1 ml-4 shrink-0">
               <button
                 onClick={() => { setEditing(link); setShowForm(false); }}
-                className="text-sm text-indigo-600 hover:text-indigo-800 font-medium px-3 py-1.5 rounded-lg hover:bg-indigo-50 transition-colors"
+                className="text-sm text-gray-500 hover:text-blue-600 px-2 py-1 rounded hover:bg-blue-50 transition-colors"
               >
                 编辑
               </button>
               <button
                 onClick={() => handleDelete(link.id)}
-                className="text-sm text-slate-400 hover:text-red-600 font-medium px-3 py-1.5 rounded-lg hover:bg-red-50 transition-colors"
+                className="text-sm text-gray-400 hover:text-red-600 px-2 py-1 rounded hover:bg-red-50 transition-colors"
               >
                 删除
               </button>
@@ -177,9 +177,8 @@ export default function AdminLinksPage() {
       />
 
       {filteredLinks.length === 0 && !showForm && (
-        <div className="text-center py-20">
-          <div className="text-4xl mb-3">🔗</div>
-          <p className="text-slate-400">暂无链接，点击上方按钮创建</p>
+        <div className="text-center py-16">
+          <p className="text-gray-400 text-sm">暂无链接，点击上方按钮创建</p>
         </div>
       )}
     </div>

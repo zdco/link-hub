@@ -22,34 +22,34 @@ export default function CategoryForm({ initial, onSave, onCancel }: CategoryForm
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200/60 p-5 shadow-sm">
-      <div className="flex gap-4">
-        <div className="w-20">
-          <label className="block text-xs font-medium text-slate-500 mb-1.5">图标</label>
+    <form onSubmit={handleSubmit} className="bg-white rounded-lg border border-gray-200 p-4">
+      <div className="flex gap-3">
+        <div className="w-16">
+          <label className="block text-xs text-gray-500 mb-1">图标</label>
           <input
             type="text"
             value={icon}
             onChange={(e) => setIcon(e.target.value)}
-            className="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-center text-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all"
+            className="w-full px-2 py-2 border border-gray-200 rounded-md text-center text-lg focus:outline-none focus:ring-1 focus:ring-blue-400 focus:border-blue-400 transition-all"
           />
         </div>
         <div className="flex-1">
-          <label className="block text-xs font-medium text-slate-500 mb-1.5">分类名称</label>
+          <label className="block text-xs text-gray-500 mb-1">分类名称</label>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="输入分类名称"
-            className="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all"
+            className="w-full px-3 py-2 border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-400 focus:border-blue-400 transition-all text-sm"
             autoFocus
           />
         </div>
       </div>
-      <div className="flex gap-2 justify-end mt-4">
-        <button type="button" onClick={onCancel} className="px-5 py-2.5 text-sm text-slate-500 hover:bg-slate-50 rounded-xl transition-colors">
+      <div className="flex gap-2 justify-end mt-3">
+        <button type="button" onClick={onCancel} className="px-4 py-2 text-sm text-gray-500 hover:bg-gray-50 rounded-md transition-colors">
           取消
         </button>
-        <button type="submit" disabled={saving || !name.trim()} className="px-5 py-2.5 text-sm bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 disabled:opacity-40 transition-all shadow-sm">
+        <button type="submit" disabled={saving || !name.trim()} className="px-4 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-40 transition-colors">
           {saving ? "保存中..." : "保存"}
         </button>
       </div>

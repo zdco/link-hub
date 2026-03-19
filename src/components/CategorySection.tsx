@@ -18,17 +18,13 @@ export default function CategorySection({ name, icon, links }: CategorySectionPr
   if (links.length === 0) return null;
 
   return (
-    <section className="mb-12">
-      <div className="flex items-center gap-3 mb-5">
-        <span className="text-2xl">{icon}</span>
-        <div>
-          <h2 className="text-lg font-bold text-slate-800 category-title">{name}</h2>
-        </div>
-        <span className="text-xs text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full ml-1">
-          {links.length} 个链接
-        </span>
+    <section className="mb-8">
+      <div className="flex items-center gap-2 mb-3">
+        <span className="text-lg">{icon}</span>
+        <h2 className="text-sm font-semibold text-gray-900">{name}</h2>
+        <span className="text-xs text-gray-400">{links.length}</span>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
         {links.map((link) => (
           <LinkCard key={link.id} {...link} />
         ))}
