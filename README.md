@@ -43,12 +43,61 @@ JWT_SECRET="你的JWT密钥"
 
 ### 方式一：直接部署
 
+前置要求：Node.js >= 18
+
 ```bash
-# 构建
+# 1. 安装依赖
+npm install
+
+# 2. 配置环境变量
+cp .env .env.local
+# 编辑 .env.local，设置：
+#   DATABASE_URL="file:./prod.db"
+#   ADMIN_PASSWORD="你的管理员密码"
+#   JWT_SECRET="你的JWT密钥"（建议 32 位以上随机字符串）
+
+# 3. 初始化/迁移数据库
+npx prisma migrate deploy
+
+# 4. 构建
 npm run build
 
-# 启动（默认端口 3000）
+# 5. 启动（默认端口 3000）
 npm start
+```
+
+自定义端口：`PORT=8080 npm start`
+
+生产环境建议用 pm2 做进程守护：
+
+```bash
+npm install -g pm2
+
+# 启动
+pm2 start npm --name link-hub -- start
+
+# 常用命令
+pm2 status          # 查看状态
+pm2 logs link-hub   # 查看日志
+pm2 restart link-hub # 重启
+pm2 save && pm2 startup # 开机自启
+```
+
+如果需要通过域名访问，在前面加一层 Nginx 反向代理：
+
+```nginx
+server {
+    listen 80;
+    server_name nav.yourcompany.com;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
 ```
 
 ### 方式二：Docker 部署（推荐）

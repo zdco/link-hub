@@ -35,3 +35,4 @@
 
 - Dockerfile + .dockerignore，支持 Docker 容器化部署
 - README 新增完整部署文档（直接部署、Docker、Docker Compose、更新部署）
+- 直接部署文档补充环境准备、数据库迁移、pm2 进程守护、Nginx 反向代理配置
