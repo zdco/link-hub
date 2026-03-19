@@ -168,3 +168,42 @@ npx prisma migrate deploy
 npm run build
 npm start
 ```
+
+### 数据迁移
+
+本项目使用 SQLite，数据库是单个文件，迁移数据只需拷贝文件即可。
+
+#### 本地数据部署到服务器
+
+```bash
+# 1. 找到本地数据库文件（默认在项目根目录）
+ls prisma/dev.db
+
+# 2. 上传到服务器
+scp prisma/dev.db user@server:/path/to/link-hub/prisma/dev.db
+```
+
+如果是 Docker 部署，需要拷贝到容器的数据卷中：
+
+```bash
+# 查看数据卷实际路径
+docker volume inspect link-hub-data
+
+# 直接拷贝到卷中（容器运行时先停止）
+docker compose down
+docker cp prisma/dev.db link-hub:/app/data/prod.db
+docker compose up -d
+
+# 或者用 scp 上传后拷入卷目录
+scp prisma/dev.db user@server:/tmp/prod.db
+# 在服务器上执行
+docker compose down
+cp /tmp/prod.db /var/lib/docker/volumes/link-hub-data/_data/prod.db
+docker compose up -d
+```
+
+注意：
+- 直接部署时，`DATABASE_URL` 指向哪个文件就替换哪个文件
+- Docker 部署时，数据库文件在容器内路径为 `/app/data/prod.db`，对应宿主机的 `link-hub-data` 卷
+- 替换数据库前建议先停止服务，替换后重启
+- 如果本地有上传的截图（`public/uploads/` 目录），也需要一并拷贝到服务器

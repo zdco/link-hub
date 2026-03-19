@@ -22,6 +22,10 @@
 
 ### Added
 
+- README 新增数据迁移文档，说明如何将本地数据库部署到服务器（直接部署和 Docker 两种方式）
+
+### Added
+
 - AI 智能导入功能：粘贴任意格式文本（书签 HTML、Markdown、纯文本等），通过 AI 自动解析并批量导入链接
 - 新增 `/api/parse-links` 接口，调用兼容 OpenAI 格式的 AI API 提取链接信息
 - 新增 `AIImportDialog` 组件，支持文本输入、分类选择、解析预览、勾选导入
