@@ -18,7 +18,6 @@
 - Next.js 15 (App Router, TypeScript)
 - SQLite (Prisma ORM)
 - Tailwind CSS
-- jose (JWT 认证)
 - @dnd-kit (拖拽排序)
 
 ## 快速开始
@@ -42,8 +41,11 @@ npm run dev
 
 ```
 DATABASE_URL="file:./dev.db"
-ADMIN_PASSWORD="你的管理员密码"
-JWT_SECRET="你的JWT密钥"
+
+# AI 智能导入配置（可选，不配置则 AI 导入功能不可用）
+AI_API_URL="https://api.openai.com/v1"
+AI_API_KEY="你的 API Key"
+AI_MODEL="gpt-4o-mini"
 ```
 
 ## 站点配置
@@ -62,10 +64,7 @@ npm install
 
 # 2. 配置环境变量
 cp .env .env.local
-# 编辑 .env.local，设置：
-#   DATABASE_URL="file:./prod.db"
-#   ADMIN_PASSWORD="你的管理员密码"
-#   JWT_SECRET="你的JWT密钥"（建议 32 位以上随机字符串）
+# 编辑 .env.local，设置 DATABASE_URL 和 AI 相关配置
 
 # 3. 初始化/迁移数据库
 npx prisma migrate deploy
@@ -124,8 +123,6 @@ docker run -d \
   -v link-hub-data:/app/data \
   -v link-hub-uploads:/app/public/uploads \
   -e DATABASE_URL="file:/app/data/prod.db" \
-  -e ADMIN_PASSWORD="你的管理员密码" \
-  -e JWT_SECRET="你的JWT密钥" \
   link-hub
 ```
 
@@ -133,7 +130,7 @@ docker run -d \
 - `-v link-hub-data:/app/data` 持久化 SQLite 数据库
 - `-v link-hub-uploads:/app/public/uploads` 持久化上传的截图
 - 容器启动时会自动执行 `prisma migrate deploy` 初始化/迁移数据库
-- 首次部署后可通过 `/admin` 登录管理后台添加数据
+- 首次部署后访问 `/admin` 进入管理后台添加数据
 
 ### 方式三：Docker Compose
 
@@ -150,8 +147,6 @@ services:
       - link-hub-uploads:/app/public/uploads
     environment:
       - DATABASE_URL=file:/app/data/prod.db
-      - ADMIN_PASSWORD=你的管理员密码
-      - JWT_SECRET=你的JWT密钥
     restart: unless-stopped
 
 volumes:
