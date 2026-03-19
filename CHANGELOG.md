@@ -25,8 +25,13 @@
 - README 和文档全部改为中文
 - 首页 Header 改为紧凑顶栏，搜索框内嵌，内容区域全屏利用
 - 启用 Turbopack 加速开发服务器启动
-- 精简 next.config.ts，移除开发时不需要的 standalone 输出和空 remotePatterns
+- 精简 next.config.ts，移除空 remotePatterns
 - 全站样式重做：简洁白底 + 灰色层次设计，统一圆角/间距/配色体系
 - LinkCard 改为紧凑横向布局（图标 + 名称 + 描述 + 域名），无截图时不显示大块占位
 - 管理后台样式统一简化，表单/列表/导航栏更紧凑实用
 - 主色调从 indigo 切换为 blue，视觉更干净
+
+### Added
+
+- Dockerfile + .dockerignore，支持 Docker 容器化部署
+- README 新增完整部署文档（直接部署、Docker、Docker Compose、更新部署）
