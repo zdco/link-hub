@@ -2,7 +2,6 @@ interface LinkCardProps {
   name: string;
   url: string;
   description: string;
-  screenshotPath?: string | null;
 }
 
 export default function LinkCard({ name, url, description }: LinkCardProps) {

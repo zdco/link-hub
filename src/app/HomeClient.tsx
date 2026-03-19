@@ -9,7 +9,6 @@ interface LinkItem {
   name: string;
   url: string;
   description: string;
-  screenshotPath: string | null;
 }
 
 interface Category {

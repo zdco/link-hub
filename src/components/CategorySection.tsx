@@ -5,7 +5,6 @@ interface Link {
   name: string;
   url: string;
   description: string;
-  screenshotPath?: string | null;
 }
 
 interface CategorySectionProps {
