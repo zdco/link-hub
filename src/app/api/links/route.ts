@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
+import { logOperation } from "@/lib/log";
 
 export async function GET() {
   const links = await prisma.link.findMany({
@@ -25,5 +26,6 @@ export async function POST(request: NextRequest) {
       sortOrder: (maxOrder._max.sortOrder ?? -1) + 1,
     },
   });
+  await logOperation({ action: "CREATE", entity: "link", entityId: link.id, newData: link, request });
   return NextResponse.json(link, { status: 201 });
 }

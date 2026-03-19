@@ -10,6 +10,7 @@ export default function AdminNav() {
   const links = [
     { href: "/admin", label: "链接管理" },
     { href: "/admin/categories", label: "分类管理" },
+    { href: "/admin/logs", label: "操作日志" },
   ];
 
   return (
