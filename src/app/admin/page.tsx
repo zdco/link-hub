@@ -134,7 +134,7 @@ export default function AdminLinksPage() {
 
       {showForm && (
         <div className="mb-4">
-          <LinkForm categories={categoryList} onSave={handleCreate} onCancel={() => setShowForm(false)} />
+          <LinkForm categories={categoryList} initial={activeCategory ? { name: "", url: "", description: "", categoryId: activeCategory } : undefined} onSave={handleCreate} onCancel={() => setShowForm(false)} />
         </div>
       )}
 
